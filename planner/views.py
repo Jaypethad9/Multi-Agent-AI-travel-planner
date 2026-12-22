@@ -116,7 +116,7 @@ def _stream(events, thread_id):
     def line(**event):
         return json.dumps(event) + '\n'
 
-    logger = logging.getLogger("django.request")
+    logger = logging.getLogger(__name__)
     started = step = monotonic()
     name = "startup"
     result = None

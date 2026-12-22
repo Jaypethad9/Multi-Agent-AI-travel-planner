@@ -239,11 +239,17 @@ Available agents:
 - budget_agent: use when budget, affordability, cost, or price constraints are mentioned
 - itinerary_agent: almost always needed to produce the travel plan
 
+Keep destination as requested. For weather_city, give one real city where the
+traveler will first stay, even for a whole country, island or multi-city trip.
+Use its English city name and ISO two-letter country code, e.g. Tokyo,JP.
+Exclude airport codes, regions, dates and commentary from weather_city.
+
 Return only JSON with this schema:
 {{
   "selected_agents": ["flight_agent", "hotel_agent", "weather_agent", "budget_agent", "itinerary_agent"],
   "trip_constraints": {{
     "destination": "",
+    "weather_city": "",
     "origin": "India (ask for the departure city only if needed)",
     "duration": "",
     "budget": "",
@@ -393,12 +399,36 @@ def hotel_agent(state: TravelState):
     }
 
 
+def weather_location(constraints):
+    from planner.places import CITY_BY_CODE
+
+    raw = constraints.get("weather_city") or constraints.get("destination") or ""
+    if not isinstance(raw, str):
+        return ""
+    parts = re.sub(r"\([^)]*\)", "", raw).split(",")
+    city = re.split(r"\s*(?:→|->|/|;|\n)\s*", parts[0])[0].strip()
+    if not city:
+        return ""
+    city = CITY_BY_CODE.get(city.casefold(), city)
+    defaults = {"japan": "Tokyo,JP", "bali": "Denpasar,ID", "maldives": "Male,MV",
+                "thailand": "Bangkok,TH", "singapore": "Singapore,SG"}
+    if city.casefold() in defaults:
+        return defaults[city.casefold()]
+    if len(parts) == 2 and re.fullmatch("[a-zA-Z]{2}", parts[1].strip()):
+        return f"{city},{parts[1].strip().upper()}"
+    return city
+
+
 def weather_agent(state: TravelState):
-    city = state["trip_constraints"].get("destination")
+    city = weather_location(state["trip_constraints"])
     current, forecast = asyncio.run(weather_snapshot(city))
     result = _format_weather(current, forecast)
     if not forecast or not forecast.get("forecast"):
         result += "\nForecast unavailable."
+        if not current:
+            result = f"Weather unavailable for {city or 'this destination'}. Try a specific city name."
+    elif not current:
+        result = f"Forecast for {city} (current conditions unavailable)\n" + result
 
     return {
         "weather_results": result,
