@@ -4,17 +4,32 @@ function isSelected(button) {
   return button.getAttribute('aria-pressed') === 'true';
 }
 
-function clearSuggestions() {
-  for (const button of suggestions) button.setAttribute('aria-pressed', 'false');
+const reviewFeedback = document.getElementById('feedback');
+
+function updateReviewAction() {
+  const hasChanges = Boolean(revisionNotes());
+  document.getElementById('approve-btn').hidden = hasChanges;
+  document.getElementById('revise-btn').hidden = !hasChanges;
 }
-clearSuggestions();
+
+function resetReview() {
+  reviewFeedback.value = '';
+  for (const button of suggestions) button.setAttribute('aria-pressed', 'false');
+  updateReviewAction();
+}
+
+reviewFeedback.addEventListener('input', updateReviewAction);
+resetReview();
 for (const button of suggestions) {
-  button.onclick = () => button.setAttribute('aria-pressed', String(!isSelected(button)));
+  button.onclick = () => {
+    button.setAttribute('aria-pressed', String(!isSelected(button)));
+    updateReviewAction();
+  };
 }
 
 function revisionNotes() {
   const notes = suggestions.filter(isSelected).map(button => button.textContent);
-  const feedback = document.getElementById('feedback').value.trim();
+  const feedback = reviewFeedback.value.trim();
   if (feedback) notes.push(feedback);
   return notes.join('\n');
 }

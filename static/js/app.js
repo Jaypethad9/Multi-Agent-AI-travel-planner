@@ -337,7 +337,7 @@ function showResult(data) {
     $('#sections').append(button);
   }
   resetTripMap(data);
-  clearSuggestions();
+  resetReview();
   selectSection(keys[0]);
   $('#results').scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 }
@@ -504,7 +504,6 @@ trip.onsubmit = async event => {
   $('#trip-meta').textContent = `${date('departure')} – ${date('returnDate')} · ${duration} · ${count} traveler${count === '1' ? '' : 's'}`;
   $('#results').hidden = true;
   $('#final').hidden = true;
-  $('#feedback').value = '';
   $('#status').hidden = true;
   $('#plan-btn').disabled = true;
   try {
@@ -527,7 +526,6 @@ async function submitApproval(approved) {
   $('#review-status').textContent = approved ? 'Polishing your final plan…' : 'Reworking the itinerary around your feedback…';
   try {
     showResult((await post('/api/approve/', { thread_id: activeTrip, approved, feedback: approved ? '' : revisionNotes() })).result);
-    $('#feedback').value = '';
     loadHistory();
   } catch (e) {
     $('#review-status').textContent = e.message;
@@ -618,7 +616,6 @@ async function openTrip(id) {
     const info = describeTrip(data.query);
     $('#trip-title').textContent = info.title;
     $('#trip-meta').textContent = info.meta;
-    $('#feedback').value = '';
     progress.hidden = true;
     activeTrip = id;
     toggleHistory(false);
