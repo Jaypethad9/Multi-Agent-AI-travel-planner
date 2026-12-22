@@ -11,7 +11,7 @@ ambiguous cities. Missing keys, empty data or failed lookups still allow estimat
 Observed carriers do not establish bookable prices or future availability.
 
 Run `python manage.py migrate` and `python manage.py runserver` for
-local use. Open http://127.0.0.1:8000/. Weather uses a bundled stdio MCP subprocess. Tavily and the underlying provider APIs require network access.
+local use. Open http://127.0.0.1:8000/. The planner fetches current conditions and forecasts concurrently from OpenWeather. Tavily and the underlying provider APIs require network access.
 
 ## Storage
 

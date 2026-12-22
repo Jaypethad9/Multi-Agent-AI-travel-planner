@@ -12,7 +12,7 @@ from langgraph.types import interrupt
 
 from aviation import airport_code, route_airlines
 from config import get_llm
-from mcp_client import current_weather, forecast, tavily_search
+from mcp_client import weather_snapshot, tavily_search
 from state import TravelState
 
 llm = get_llm()
@@ -98,7 +98,7 @@ def _clean_mcp_result(value) -> str:
 
 
 def _format_weather(current, fc) -> str:
-    """OpenWeather MCP data -> markdown summary + forecast table."""
+    """OpenWeather data -> markdown summary + forecast table."""
     cur, fc = _mcp_payload(current), _mcp_payload(fc)
     out = []
     if isinstance(cur, dict) and "temperature_c" in cur:
@@ -110,7 +110,7 @@ def _format_weather(current, fc) -> str:
         out.append(f"- Humidity: {cur.get('humidity', '–')}%")
         out.append(f"- Wind: {cur.get('wind_speed', '–')} m/s")
     else:
-        out.append(_clean_mcp_result(cur) or "Current weather unavailable.")
+        out.append("Current weather unavailable.")
     if isinstance(fc, dict) and fc.get("forecast"):
         out += ["", "**Next forecast slots (UTC)**", "", "| Time | Temp | Conditions |", "|---|---|---|"]
         for f in fc["forecast"]:
@@ -275,7 +275,7 @@ User request:
     return {
         "selected_agents": selected,
         "trip_constraints": parsed["trip_constraints"],
-        "supervisor_reasoning": parsed["reasoning"],
+        "supervisor_reasoning": parsed.get("reasoning", ""),
         "messages": [AIMessage(content="Supervisor created the agent plan.")],
         "llm_calls": state.get("llm_calls", 0) + 1,
     }
@@ -380,8 +380,12 @@ def hotel_agent(state: TravelState):
     query = ("Recommend individual hotels matching this trip with property names, "
              "neighborhoods, amenities and indicative nightly prices if listed: "
              + state["user_query"])
-    result = asyncio.run(tavily_search(query))
-    cards = _hotel_cards(result)
+    try:
+        result = asyncio.run(asyncio.wait_for(tavily_search(query), timeout=15))
+        cards = _hotel_cards(result)
+    except Exception as exc:
+        logging.getLogger(__name__).warning("Hotel search failed: %s", type(exc).__name__)
+        result, cards = "Hotel search unavailable. Verify accommodation separately.", []
     return {
         "hotel_cards": cards,
         "hotel_results": _clip(_clean_mcp_result(result), 4000) or "No accommodation results found.",
@@ -390,16 +394,11 @@ def hotel_agent(state: TravelState):
 
 
 def weather_agent(state: TravelState):
-    constraints = state["trip_constraints"]
-    city = constraints["destination"]
-
-
-    weather_data = asyncio.run(current_weather(city))
-    forecast_data = asyncio.run(forecast(city))
-
-
-    result = _format_weather(weather_data, forecast_data)
-
+    city = state["trip_constraints"].get("destination")
+    current, forecast = asyncio.run(weather_snapshot(city))
+    result = _format_weather(current, forecast)
+    if not forecast or not forecast.get("forecast"):
+        result += "\nForecast unavailable."
 
     return {
         "weather_results": result,

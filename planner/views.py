@@ -1,7 +1,9 @@
+import logging
+from time import monotonic
 import uuid
 import json
 from functools import wraps
-from groq import APIConnectionError
+from groq import APIConnectionError, APIStatusError
 from django.conf import settings
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
@@ -114,6 +116,9 @@ def _stream(events, thread_id):
     def line(**event):
         return json.dumps(event) + '\n'
 
+    logger = logging.getLogger("django.request")
+    started = step = monotonic()
+    name = "startup"
     result = None
     try:
         for kind, event in events:
@@ -121,6 +126,10 @@ def _stream(events, thread_id):
                 result = event
                 continue
             name = event['name']
+            if 'input' in event:
+                step = monotonic()
+            else:
+                logger.info("Planner stage=%s elapsed=%.2fs", name, monotonic() - step)
             if 'input' in event:
                 yield line(agent=name, status='running')
             elif event.get('error'):
@@ -134,12 +143,25 @@ def _stream(events, thread_id):
                     extra['selected'] = updates.get('selected_agents', [])
                     extra['blocked'] = bool(updates.get('final_response'))
                 yield line(agent=name, status='done', **extra)
+        name = "saving trip"
         _save_plan(thread_id, result)
         yield line(**_response(result, thread_id))
-    except APIConnectionError:
-        yield line(error='Could not connect to Groq. Please try again later.')
-    except Exception:
-        yield line(error='Planning stopped. Please try again later.')
+    except Exception as exc:
+        status = getattr(exc, "status_code", None)
+        logger.error("Planner failed stage=%s error=%s status=%s elapsed=%.2fs",
+                     name, type(exc).__name__, status, monotonic() - started)
+        if isinstance(exc, APIConnectionError):
+            message = "Could not connect to Groq. Please try again later."
+        elif isinstance(exc, APIStatusError) and status == 429:
+            message = "The AI provider reached its usage limit. Please try again later."
+        elif isinstance(exc, APIStatusError) and status == 413:
+            message = "The AI provider could not process this much text. Try a shorter request."
+        else:
+            stage = name.removesuffix("_agent").replace("_", " ")
+            message = f"Planning stopped during {stage}. Please try again later."
+        yield line(error=message)
+    finally:
+        logger.info("Planner stream elapsed=%.2fs", monotonic() - started)
 
 
 def _run(request, inputs, thread_id):
