@@ -1,0 +1,28 @@
+.sidebar .landscape {opacity:.38; pointer-events:none}
+.sidebar button, #search-trips {font:inherit; color:inherit; border:0; border-radius:10px}
+.sidebar button {cursor:pointer}
+#library {position:relative; z-index:1; display:flex; flex-direction:column; min-height:0; margin-top:35px; flex:1}
+#start-trip {padding:13px; background:#f8d3aa; color:#173c32; font-size:14px; font-weight:650}
+#start-trip:hover {background:#ffe4c9}
+.library-title {display:flex; justify-content:space-between; align-items:center; margin:28px 0 14px}
+.library-title h2 {font-size:17px; letter-spacing:-.4px; margin:0}
+#trip-count {font-size:12px; background:#ffffff19; padding:3px 9px; border-radius:16px}
+#search-trips {padding:11px 12px; width:100%; background:#092b235e; border:1px solid #ffffff36; font-size:14px}
+#search-trips::placeholder {color:#bdd3c8}
+#history-message {color:#f8d3aa; font-size:13px; line-height:1.5}
+#history-message:empty {display:none}
+#saved-trips {overflow-y:auto; scrollbar-width:thin; margin:12px 0; scrollbar-color:#829d91 transparent}
+#saved-trips button {display:block; background:#173c32cc; padding:13px 12px; width:100%; text-align:left; margin-bottom:5px; overflow-wrap:anywhere}
+#saved-trips button:hover {background:#33574b}
+#saved-trips [aria-current] {background:#356252; box-shadow:inset 3px 0 #fac18e}
+#saved-trips strong {display:block; font-size:14px; font-weight:600; margin-bottom:5px}
+#library small {font-size:12px; color:#c8ddd1}
+#library > small {margin-top:auto; padding-top:10px}
+#history-toggle {display:none}
+@media(max-width:800px) {
+  .sidebar {display:grid; grid-template-columns:1fr auto; align-items:center}
+  #history-toggle {display:block; padding:9px 12px; font-size:14px; background:#ffffff17}
+  #history-toggle[aria-expanded=false] + #library {display:none}
+  #library {grid-column:1/-1; max-height:65vh; margin:15px 0}
+  #saved-trips {max-height:35vh}
+}

@@ -1,0 +1,183 @@
+#results {margin-top:44px; scroll-margin-top:24px; container-type:inline-size}
+.results-heading {display:flex; align-items:center; justify-content:space-between; gap:14px; margin:0 0 22px}
+.results-heading h3 {font-size:clamp(24px,3vw,36px); line-height:1.16; letter-spacing:-.045em; margin:7px 0; overflow-wrap:anywhere}
+#trip-meta {color:#536963; font-size:14px; margin:0; line-height:1.7}
+#plan-stage {flex:none; border-radius:24px; padding:8px 14px; font-size:12px; font-weight:650; background:#dfeee2; color:#25583f}
+.travel-book {border:1px solid #dbe3dc; background:white; border-radius:20px; box-shadow:var(--shadow); overflow:hidden}
+#sections {display:flex; flex-wrap:wrap; background:#f8faf7; padding:10px; gap:5px; border-bottom:1px solid #e1e9e1}
+#sections button {color:#486358; background:none; border:0; font:600 14px/1.3 system-ui; display:flex; align-items:center; justify-content:center; gap:9px; border-radius:11px; padding:13px 12px; flex:1 0 auto; cursor:pointer}
+#sections svg {width:19px; height:19px; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none}
+#sections button:hover {background:#e6efe9}
+#sections button[aria-pressed=true] {background:#195741; color:white}
+#sections button[aria-pressed=true] svg {color:#ffcd9b}
+.travel-book article {padding:clamp(18px,4cqw,42px); margin:auto; max-width:960px}
+#results .rich {font-size:15px; line-height:1.75; color:#374d47; font-variant-numeric:tabular-nums}
+#results .rich :is(h3,h4,h5,h6) {font-size:18px; line-height:1.4; margin:26px 0 10px; letter-spacing:-.025em; color:#153e31}
+#results .rich > :first-child {margin-top:0}
+#results .rich > :last-child {margin-bottom:0}
+#results .rich p {margin-bottom:14px}
+#results .rich li::marker {color:#438064}
+#results .rich li {padding:4px 0}
+#results .table-wrap {margin:16px 0 22px; border:1px solid #dfebe4; border-radius:12px}
+#results .rich table {margin:0; width:100%; font-size:14px}
+#results .rich :is(th,td) {padding:13px 16px; min-width:112px; line-height:1.5; overflow-wrap:normal}
+#results .rich th {background:#eaf3ee; color:#214e40; font-weight:650; text-align:left}
+#results tbody tr:nth-child(even) {background:#f8faf8}
+#results tbody tr:last-child td {border:0}
+#budget_results td:last-child {font-weight:600; color:#215c49}
+#flight_results > p:first-child {font-size:23px; letter-spacing:.02em}
+#results #flight_results ul {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr)); padding:0; list-style:none; gap:12px; margin:16px 0}
+#results li.fare {padding:16px; border-radius:13px; background:#f1f6f1; font-size:13px; color:#4d6a5b}
+#results .fare strong {display:block; font-size:18px; color:#164e3c; line-height:1.4; margin-top:6px}
+#results .conditions {background:#e8f3f6; padding:20px; font-size:19px; border-radius:14px; color:#18495a}
+#weather_results ul {display:flex; flex-wrap:wrap; gap:8px 30px; list-style:none; padding:0; margin-bottom:20px}
+#approval {border-top:1px solid var(--line); padding-top:24px; margin-top:28px}
+#approval label {font-weight:650}
+#feedback {display:block; width:100%; margin:12px 0; border-radius:12px; padding:14px; border:1px solid #bdcfc4; font:15px/1.6 system-ui; resize:vertical}
+#approval > div {display:flex; gap:10px; justify-content:flex-end}
+#approval button {font-size:14px}
+#approve-btn {background:#195741; box-shadow:none}
+#approval button:disabled {opacity:.6; cursor:wait}
+#review-status {color:#305747; font-size:14px}
+#review-status:empty {display:none}
+@container (max-width:640px) {
+  .results-heading {align-items:start; flex-direction:column}
+  #sections {display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+  #sections button {flex-direction:column; font-size:12px; padding:10px 2px; gap:5px}
+  #approval > div {flex-direction:column}
+  #results .rich :is(th,td) {padding:10px; min-width:90px; font-size:13px}
+
+}
+
+#planning {scroll-margin-top:24px; margin-top:28px; padding:clamp(20px,4vw,44px); background:white}
+#progress-title {margin:8px 0 4px; font-size:clamp(24px,3vw,36px); letter-spacing:-.04em; overflow-wrap:anywhere}
+#progress-meta {margin:0 0 30px; color:#536963; font-size:14px}
+.progress-label,#steps li {display:flex; align-items:center; gap:12px; font-size:14px}
+#progress-count,#steps small {margin-left:auto; font-size:12px; color:#536963; text-align:right}
+#progress-bar {width:100%; height:7px; display:block; margin:12px 0 20px; accent-color:var(--green); border:none; border-radius:8px; overflow:hidden}
+#progress-bar::-webkit-progress-bar {background:#edf2ee}
+#progress-bar::-webkit-progress-value {background:#22664d; border-radius:8px}
+#steps {padding:0; margin:0; list-style:none}
+#steps li {padding:14px 12px; border-radius:12px; color:#586b62; font-weight:550}
+#steps li span {display:grid; place-items:center; width:26px; height:26px; flex:none; border:2px solid #dbe5de; border-radius:50%}
+#steps [data-state=running] {background:#eef6f0; color:#164433}
+#steps [data-state=running] span {border-color:#c1dbcd; border-top-color:#195741; animation:turn 1s linear infinite}
+#steps [data-state=done] span {background:#195741; border-color:#195741; color:white}
+#steps [data-state=failed] span,#progress-error {color:#a23320; border-color:#a23320}
+#progress-error:empty {display:none}
+@keyframes turn {to {transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce) {#steps [data-state=running] span {animation:none}}
+
+/* Day-by-day itinerary */
+.timeline-tools {display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:24px 0 12px}
+.timeline-tools strong {margin-right:auto; font-size:14px}
+.timeline-tools button {background:transparent; border:0; font:600 13px system-ui; color:#195741; padding:10px 8px; cursor:pointer; border-radius:8px}
+.timeline-tools button:hover,.day:hover {background:#f0f6f1}
+.day-card {border:1px solid #dbe6df; border-radius:16px; margin:0 0 14px; background:white}
+.day-card[open] {border-color:#b4d3c1; box-shadow:0 5px 16px #153e3109}
+.day {display:flex; gap:14px; cursor:pointer; padding:17px 20px; align-items:center; color:#153e31; font-size:17px; font-weight:650; line-height:1.4; list-style:none; border-radius:15px}
+.day::-webkit-details-marker {display:none}
+.day span {flex:none; border-radius:9px; padding:8px 12px; font:650 13px system-ui; background:#e8f3eb; color:#195741}
+.day:after {content:""; flex:none; width:8px; height:8px; border:solid #41715c; border-width:0 2px 2px 0; transform:rotate(45deg); margin:-4px 4px 0 auto}
+.day-card[open] .day {background:#f4f9f5; border-radius:15px 15px 0 0}
+.day-card[open] .day:after {transform:rotate(225deg); margin-top:4px}
+.day-card[open] .day span {background:#195741; color:#fff}
+.day-body {padding:20px 24px}
+#results .day-body ul {margin:0; padding:0; list-style:none}
+#results .day-body li,#results .day-body .activity {position:relative; padding:0 0 19px 28px; margin:0}
+#results .day-body li:last-child,#results .day-body .activity:last-child {padding-bottom:0}
+.day-body :is(li,.activity):before {content:""; position:absolute; left:3px; top:9px; width:8px; height:8px; border-radius:50%; background:#297053; box-shadow:0 0 0 4px #e7f3eb}
+.day-body :is(li,.activity):not(:last-child):after {content:""; position:absolute; left:6px; width:2px; top:22px; bottom:-4px; background:#dae9df}
+.day-body > :last-child {margin-bottom:0}
+#results .day-body strong {color:#184f3b}
+.day:focus-visible,.timeline-tools button:focus-visible {outline:3px solid #427a60; outline-offset:2px}
+@container (max-width:560px) {
+  .day {font-size:15px; gap:10px; padding:14px 12px}
+  .day span {font-size:12px; padding:7px 9px}
+  .day-body {padding:16px 13px}
+  .timeline-tools button {padding:10px 5px; font-size:12px}
+}
+
+/* Flight recommendation ticket */
+.ticket {max-width:760px; margin:auto; border-radius:20px; overflow:hidden; box-shadow:0 6px 28px #113f3210; line-height:1.45}
+.ticket-top {background:#143f35; color:#d0e6dc; padding:24px 6% 30px; font-size:14px}
+.ticket-brand,.ticket-total,.ticket-actions {display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.ticket-brand b {font-size:21px; color:#ffcc9e; letter-spacing:-.8px}
+.ticket-brand span {font-size:13px; font-weight:550}
+.ticket-route {margin:26px 0 30px; display:grid; grid-template-columns:1fr 1.15fr 1fr; align-items:center; gap:12px}
+.ticket-route > div:last-child,.ticket-info > div:last-child {text-align:right}
+#results .ticket-route strong {display:block; font-size:clamp(22px,5cqw,44px); color:white; line-height:1.2; margin-bottom:6px; letter-spacing:-.03em}
+.ticket-path {text-align:center; font-size:13px}
+.ticket-path div {display:flex; align-items:center; gap:10px; color:#ffbe85; font-size:26px}
+.ticket-path div:before,.ticket-path div:after {content:""; flex:1; border-top:1px dashed #afd6c5}
+.ticket-info {border-top:1px solid #ffffff30; display:flex; justify-content:space-between; gap:10px; font-size:13px}
+.ticket-info:not(:empty) {padding-top:18px}
+.ticket-info b {display:block; color:white; font-size:15px; margin-top:4px}
+.ticket-stub {position:relative; border:1px solid #d9e4de; border-radius:0 0 20px 20px; border-top:2px dashed #a7bcb2; padding:24px 6%; font-size:14px}
+.ticket-stub:before,.ticket-stub:after {content:""; position:absolute; background:white; width:26px; height:26px; top:-14px; border-radius:50%; box-shadow:inset 0 1px 5px #173c321f}
+.ticket-stub:before {left:-14px}
+.ticket-stub:after {right:-14px}
+.ticket-airlines span {display:inline-block; padding:6px 12px; font-size:13px; font-weight:600; background:#eff4f1; border-radius:30px; margin:9px 7px 0 0; color:#235941}
+.ticket-prices {display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:22px 0}
+.ticket-prices b {display:block; color:#153f34; font-size:clamp(16px,2.3cqw,21px); margin-top:5px}
+.ticket-total {padding:16px; background:#eaf5ec; color:#124536; border-radius:12px; font-weight:550}
+.ticket-total b {font-size:clamp(19px,2.7cqw,24px)}
+.ticket-actions {margin-top:22px}
+.ticket-actions small {flex:1 1 200px; font-size:13px; color:#51685e}
+#results .ticket-actions a {border-radius:10px; background:#195741; color:white; padding:13px 18px; font-weight:600; text-decoration:none; text-align:center}
+#results .ticket-actions a:hover {background:#103c2d}
+.ticket-tips {max-width:760px; margin:18px auto 0; font-size:14px}
+.ticket-tips summary {cursor:pointer; font-weight:650; color:#195741; padding:6px 0}
+@container (max-width:560px) {
+  .ticket-top,.ticket-stub {padding:18px 15px}
+  .ticket-route {gap:6px; font-size:12px}
+  .ticket-path {font-size:11px}
+  .ticket-info,.ticket-info b {font-size:12px}
+  .ticket-prices {grid-template-columns:1fr}
+  .ticket-actions a {width:100%}
+}
+
+/* Locally drawn travel postcards */
+.results-heading {position:relative; isolation:isolate; overflow:hidden; border-radius:20px;
+  background:#143a36; color:white; padding:clamp(22px,4cqw,44px);
+  min-height:clamp(225px,29cqw,305px); align-items:center}
+.postcard,.results-heading:before {position:absolute; inset:0; width:100%; height:100%; z-index:-2}
+.results-heading:before {content:""; z-index:-1; background:linear-gradient(90deg,#0a302ff7,#103837ce 34%,#12373200 67%)}
+.results-heading > div {width:55%; text-shadow:0 1px 6px #0c2a2b55}
+.results-heading .eyebrow {color:#ffcd9e}
+.results-heading h3 {font-size:clamp(26px,4cqw,42px); margin:10px 0}
+.results-heading #trip-meta {color:#f5fbf8}
+#plan-stage {position:absolute; right:18px; top:18px; background:#fffdf2f2}
+.postcard :is(.pagoda,.coast,.hills),[data-scene=beach] .peaks {display:none}
+[data-scene=japan] .pagoda,[data-scene=beach] .coast,[data-scene=mountains] .hills {display:inline}
+@container (max-width:720px) {
+  .results-heading {min-height:310px; justify-content:flex-end; padding-top:165px}
+  .results-heading > div {width:100%}
+  .results-heading:before {background:linear-gradient(0deg,#0a302f 0%,#0a302fe8 calc(100% - 185px),transparent calc(100% - 75px))}
+  .postcard {height:240px}
+  #plan-stage {top:12px; left:12px; right:auto}
+}
+@container (max-width:410px) {
+  .postcard {height:205px}
+}
+
+.stay-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:24px}
+#results .stay-card {display:flex;flex-direction:column;min-width:0;max-width:none;margin:0;padding:22px;border-radius:18px;background:linear-gradient(155deg,#eff7f1,white 45%);border:1px solid #d9e5db;box-shadow:0 5px 16px #173c3208}
+#results .stay-card:nth-child(3n+2) {background:linear-gradient(155deg,#fff3e6,white 45%)}
+#results .stay-card:nth-child(3n) {background:linear-gradient(155deg,#edf5fa,white 45%)}
+.stay-head,.stay-foot,.stay-tags {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stay-head {justify-content:space-between;min-height:30px}
+.stay-type {text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:1.2px;color:#3a6653}
+.stay-rating {color:#854c09;background:#fff4cf;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:650}
+#results .stay-card h4 {margin:10px 0;font-size:20px;line-height:1.35}
+.stay-location {font-size:14px;font-weight:600;color:#4c6b60;margin-bottom:10px}
+#results .stay-card p {font-size:14px;line-height:1.65;margin-bottom:18px}
+.stay-tags {margin:0 0 18px}
+.stay-tags span {font-size:12px;color:#225540;background:#edf5ef;padding:4px 10px;border-radius:20px}
+.stay-foot {margin-top:auto;padding-top:15px;border-top:1px solid var(--line);justify-content:space-between}
+.stay-foot:empty {display:none}
+.stay-foot strong {width:100%;font-size:17px}
+.stay-foot small {color:#5e736a}
+#results .stay-foot a {display:inline-block;padding:9px 14px;font-weight:600;font-size:13px;color:white;background:#195741;border-radius:10px;text-decoration:none}
+#results .stay-foot a:hover {background:#103c2d}
+@container (max-width:500px) {#results .stay-card {padding:16px}}

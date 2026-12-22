@@ -1,0 +1,1 @@
+City coordinates from GeoNames https://www.geonames.org/ via cities.json 1.1.32, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Names case-folded, ambiguous names removed, coordinates rounded.

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: atlas-travel-planner
+    runtime: docker
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /health/
+    envVars:
+      - key: SQLITE_PATH
+        value: /tmp/db.sqlite3
+      - key: PLANNER_BROWSER_LIMIT
+        value: "6"
+      - key: PLANNER_SERVICE_LIMIT
+        value: "20"
+      - key: DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: OPENWEATHER_API_KEY
+        sync: false
+      - key: AVIATION_STACK_API_KEY
+        sync: false

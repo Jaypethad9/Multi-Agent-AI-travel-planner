@@ -1,0 +1,65 @@
+#theme-toggle {
+  display:grid; place-items:center; width:40px; height:40px; margin-left:auto;
+  border:1px solid #ffffff38; background:#ffffff10; border-radius:50%; color:#ffe3ba;
+}
+#theme-toggle:hover {background:#ffffff26}
+#theme-toggle svg {width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round}
+#theme-toggle .sun, #theme-toggle[aria-pressed=true] .moon {display:none}
+#theme-toggle[aria-pressed=true] .sun {display:block}
+@media(max-width:800px) {#theme-toggle {margin:0 12px 0 auto}}
+
+@media screen {
+  :root[data-theme=dark] {
+    color-scheme:dark;
+    --ink:#eff7f2; --cream:#0c1615; --paper:#162522; --muted:#abbfb7;
+    --line:#354b45; --green:#9fe4c2; --shadow:0 16px 42px #0002;
+    --raised:#203530; --field:#101e1b; --selected:#24664f;
+    accent-color:var(--green);
+  }
+  [data-theme=dark] .sidebar {background:#102d26}
+  [data-theme=dark] .main {
+    & .eyebrow, & .timeline-tools button, & .ticket-tips summary,
+    & #review-status, & #duration, & #budget_results td:last-child,
+    & .stay-location, & .stay-type, & #results .day-body strong {color:var(--green)}
+    & #trip, & #planning, & .travel-book, & .day-card, & .ticket-stub,
+    & #results .stay-card, & #new-thread {background:var(--paper); border-color:var(--line)}
+    & #trip label, & #trip legend, & #results .rich :is(h3,h4,h5,h6),
+    & .day, & #results .fare strong, & .ticket-prices b {color:var(--ink)}
+    & #trip small, & #progress-meta, & #progress-count, & #steps small,
+    & #steps li, & #sections button, & .ticket-actions small, & .stay-foot small,
+    & #completion p {color:var(--muted)}
+    & #trip .control input:not([type=checkbox]), & #trip textarea, & #feedback,
+    & #manual-copy, & .interests span, & #sections, & .exports :is(button,a) {
+      background:var(--field); border-color:#455e56; color:var(--ink)
+    }
+    & #trip input::placeholder, & #trip textarea::placeholder, & #feedback::placeholder {color:#96ada4}
+    & .control svg {stroke:var(--green)}
+    & .ghost, & .stay-foot, & #results .table-wrap {border-color:#455e56}
+    & .interests input:checked + span, & #sections button[aria-pressed=true],
+    & .day-card[open] .day span, & #plan-btn, & #approve-btn, & #print-trip,
+    & #results .stay-foot a {background:var(--selected); color:white; border-color:#65c59a}
+    & #plan-btn:hover, & #approve-btn:hover, & #print-trip:hover, & #results .stay-foot a:hover {background:#307958}
+    & .form-heading span, & .day span, & .stay-tags span, & .ticket-airlines span,
+    & .ticket-total, & #steps [data-state=running], & #completion, & #completion-title {
+      background:var(--raised); color:var(--green); border-color:var(--line)
+    }
+    & #new-thread:hover, & #sections button:not([aria-pressed=true]):hover,
+    & .interests span:hover, & .timeline-tools button:hover, & .day:hover,
+    & .day-card[open] .day, & #results .rich th, & .rich pre, & .rich code,
+    & .exports a:hover, & #copy-trip:hover {background:var(--raised); color:var(--ink)}
+    & .interests input:checked + span:hover {background:var(--selected)}
+    & #results .rich {color:#d2e1da}
+    & #results tbody tr:nth-child(even), & #results li.fare {background:var(--field); color:var(--muted)}
+    & #results .conditions {background:#1b3944; color:#c7efff}
+    & .stay-rating {background:#463726; color:#ffda9b}
+    & #progress-error, & #steps [data-state=failed] span {color:#ffa791}
+    & #progress-bar::-webkit-progress-bar {background:var(--raised)}
+    & #progress-bar::-webkit-progress-value {background:var(--green)}
+    & .day:after {border-color:var(--green)}
+    & .day-body :is(li,.activity):before {background:var(--green); box-shadow:0 0 0 4px var(--raised)}
+    & .day-body :is(li,.activity):after {background:var(--line)}
+    & .ticket-stub:before, & .ticket-stub:after {background:var(--paper)}
+    & .postcard {filter:brightness(.78) saturate(.9)}
+    & :focus-visible {outline:2px solid var(--green); outline-offset:3px}
+  }
+}

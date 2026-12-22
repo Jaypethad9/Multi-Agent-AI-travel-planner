@@ -1,0 +1,10 @@
+# Local credentials, environment variants and backup copies
+.env*
+*.env
+!/.env.example
+.venv/
+.uv-cache/
+__pycache__/
+*.py[cod]
+*.sqlite3*
+staticfiles/

@@ -1,0 +1,28 @@
+#completion {background:linear-gradient(120deg,#e5f2e8,#f6f8ed);border:1px solid #d4e5d9;border-radius:18px;padding:clamp(16px,3cqw,28px);margin-bottom:30px}
+.completion-title {display:flex;align-items:center;gap:16px}
+.completion-title span {display:grid;place-items:center;background:#195741;color:white;font-size:24px;border-radius:50%;width:48px;height:48px;flex:none}
+#completion-title {font-size:clamp(21px,3cqw,28px);letter-spacing:-.04em;margin:0;color:#153e31}
+#completion p {font-size:14px;color:#446557;margin:5px 0 0}
+.exports {display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.exports :is(button,a) {text-align:center;text-decoration:none;cursor:pointer;border-radius:10px;background:white;color:#195741;min-height:44px;font:600 14px system-ui;border:1px solid #cadacf;padding:10px 15px;flex:1 0 auto}
+.exports :is(button,a):hover {background:#f7fcf7;border-color:#195741}
+.exports #print-trip {background:#195741;color:white}
+.exports #print-trip:hover {background:#103c2d}
+#completion #export-message:not(:empty) {margin-top:14px}
+#export-message:empty,#printout {display:none}
+#manual-copy {width:100%;min-height:120px;margin-top:12px}
+#another-trip {margin-top:24px;font-size:14px}
+@container (max-width:520px) {
+  .exports {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .exports :is(button,a) {padding:9px 5px;font-size:13px}
+}
+@media print {
+  body.printing-trip {background:white}
+  .printing-trip .shell {display:none}
+  .printing-trip #printout {display:block;color:#14211f;font-size:11pt;line-height:1.55}
+  #printout :is(h1,h2,h3,h4,h5,h6) {break-after:avoid}
+  #printout tr {break-inside:avoid}
+  #printout .table-wrap {overflow:visible}
+  #printout table {table-layout:fixed;font-size:9pt}
+  #printout :is(th,td) {overflow-wrap:anywhere;padding:5px}
+}

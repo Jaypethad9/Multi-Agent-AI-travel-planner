@@ -1,0 +1,14 @@
+*
+!*.py
+!requirements-django.txt
+!planner/
+!planner/**
+!travel_planner/
+!travel_planner/**
+!static/
+!static/**
+!templates/
+!templates/**
+**/__pycache__/
+**/.env*
+**/*.sqlite3*
