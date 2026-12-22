@@ -343,12 +343,12 @@ function showResult(data) {
 }
 
 const stages = {
-  supervisor: 'Understand your trip',
-  flight_agent: 'Compare flight options',
-  hotel_agent: 'Find places to stay',
-  weather_agent: 'Check the weather',
-  budget_agent: 'Estimate expenses',
-  itinerary_agent: 'Build your itinerary',
+  supervisor: 'Understanding your trip',
+  flight_agent: 'Comparing the flight options',
+  hotel_agent: 'Finding places to stay',
+  weather_agent: 'Checking the current weather',
+  budget_agent: 'Estimating the expenses',
+  itinerary_agent: 'Building your itinerary',
   revise_itinerary: 'Revise your itinerary',
   final_response: 'Prepare your final plan'
 };
